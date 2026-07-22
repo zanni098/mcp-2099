@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   MCP-2099 — DESIGN TOKENS (RGB triples for Tailwind alpha)
+   ============================================================ */
+:root,
+:root[data-theme='dark'] {
+  --bg: 5 5 5;
+  --panel: 12 12 14;
+  --line: 30 30 34;
+  --text: 245 245 245;
+  --muted: 138 138 143;
+  --faint: 74 74 80;
+  --orange: 255 77 0;
+  --blue: 0 243 255;
+  --good: 0 255 140;
+  --warn: 255 176 0;
+  --grid-line: 255 255 255;
+  --grid-alpha: 0.028;
+  --glass-bg: 10 10 12;
+  --glass-alpha: 0.55;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: 234 236 240;
+  --panel: 255 255 255;
+  --line: 205 211 220;
+  --text: 12 16 22;
+  --muted: 92 102 116;
+  --faint: 150 160 172;
+  --orange: 255 77 0;
+  --blue: 0 82 190;
+  --good: 0 150 84;
+  --warn: 194 118 0;
+  --grid-line: 20 30 45;
+  --grid-alpha: 0.05;
+  --glass-bg: 255 255 255;
+  --glass-alpha: 0.6;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+::selection {
+  background: rgb(var(--orange) / 0.28);
+  color: rgb(var(--text));
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--orange) / 0.6);
+}
+
+/* ============================================================
+   SHARED UTILITY LAYERS
+   ============================================================ */
+@layer components {
+  /* Glassmorphic floating panel */
+  .glass {
+    background: rgb(var(--glass-bg) / var(--glass-alpha));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgb(var(--line) / 0.9);
+  }
+
+  /* Hairline border helper */
+  .hair {
+    border-color: rgb(var(--line));
+  }
+
+  /* Uppercase micro mono label */
+  .mono-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  /* Neon text glow (orange) */
+  .neon-orange {
+    color: rgb(var(--orange));
+    text-shadow: 0 0 18px rgb(var(--orange) / 0.55), 0 0 40px rgb(var(--orange) / 0.25);
+  }
+  .neon-blue {
+    color: rgb(var(--blue));
+    text-shadow: 0 0 18px rgb(var(--blue) / 0.5), 0 0 44px rgb(var(--blue) / 0.22);
+  }
+}
+
+@layer utilities {
+  /* Global technical grid backdrop */
+  .grid-bg {
+    background-image: linear-gradient(rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .grid-bg-fine {
+    background-image: linear-gradient(rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Dotted corner brackets used on framed panels */
+  .bracketed {
+    position: relative;
+  }
+}
+
+/* Route transition */
+.route-enter {
+  animation: routeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
